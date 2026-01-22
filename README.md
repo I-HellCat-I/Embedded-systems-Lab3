@@ -24,6 +24,93 @@
 
 Задачи взаимодействуют через примитивы синхронизации FreeRTOS: очереди (Queue) и мьютексы (Mutex).
 
+```mermaid
+sequenceDiagram
+    autonumber
+    
+    participant SysTick
+    participant Scheduler
+    participant KeyboardTask
+    participant key_queue
+    participant GameTask
+    participant game_mutex
+    participant DisplayTask
+    participant display_mutex
+
+    %% ИНИЦИАЛИЗАЦИЯ
+    rect rgb(255, 255, 240)
+    note right of Scheduler: Инициализация системы
+    Scheduler->>+KeyboardTask: xTaskCreate(Keyboard)
+    Scheduler->>+GameTask: xTaskCreate(Game)
+    Scheduler->>+DisplayTask: xTaskCreate(Display)
+    Scheduler->>Scheduler: vTaskStartScheduler()
+    end
+
+    %% ОСНОВНОЙ ЦИКЛ
+    rect rgb(240, 255, 240)
+    note right of Scheduler: Основной цикл работы
+
+    %% ПРЕРЫВАНИЕ И ПЕРЕКЛЮЧЕНИЕ
+    SysTick->>Scheduler: SysTick_IRQ (1ms)
+    note over Scheduler: Context Switch
+    
+    %% ЗАДАЧА КЛАВИАТУРЫ
+    Scheduler->>+KeyboardTask: Wake up
+    KeyboardTask->>KeyboardTask: Get_KeyCode()
+    
+    %% Работа с очередью (синий цвет как на картинке)
+    rect rgb(240, 248, 255)
+    KeyboardTask->>key_queue: xQueueSend(key_code)
+    end
+    
+    %% Работа с мьютексом для ускорения (желтый)
+    rect rgb(255, 250, 205)
+    KeyboardTask->>game_mutex: xSemaphoreTake()
+    KeyboardTask->>game_mutex: xSemaphoreGive()
+    end
+
+    %% Задержка (фиолетовый)
+    KeyboardTask->>Scheduler: vTaskDelay(20ms)
+    deactivate KeyboardTask
+
+    %% ЗАДАЧА ИГРЫ
+    note over Scheduler: Context Switch
+    Scheduler->>+GameTask: Wake up
+    
+    rect rgb(240, 248, 255)
+    GameTask->>key_queue: xQueueReceive()
+    end
+    
+    rect rgb(255, 250, 205)
+    GameTask->>game_mutex: xSemaphoreTake()
+    GameTask->>GameTask: Tetris_MovePiece() / Update()
+    GameTask->>game_mutex: xSemaphoreGive()
+    end
+    
+    GameTask->>Scheduler: vTaskDelay(10ms)
+    deactivate GameTask
+
+    %% ЗАДАЧА ДИСПЛЕЯ
+    note over Scheduler: Context Switch
+    Scheduler->>+DisplayTask: Wake up
+    
+    rect rgb(255, 250, 205)
+    note right of DisplayTask: Двойной захват (чтение данных + доступ к I2C)
+    DisplayTask->>game_mutex: xSemaphoreTake()
+    DisplayTask->>display_mutex: xSemaphoreTake()
+    
+    DisplayTask->>DisplayTask: Tetris_Draw()
+    DisplayTask->>DisplayTask: oled_UpdateScreen()
+    
+    DisplayTask->>display_mutex: xSemaphoreGive()
+    DisplayTask->>game_mutex: xSemaphoreGive()
+    end
+    
+    DisplayTask->>Scheduler: vTaskDelay(40ms)
+    deactivate DisplayTask
+    end
+```
+
 ### 3. Используемые примитивы FreeRTOS
 
 #### 3.1. Задачи (Tasks)
