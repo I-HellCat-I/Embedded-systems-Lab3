@@ -1,0 +1,3 @@
+../Core/Src/kb.c:9:6:Keyboard_Init	16	static
+../Core/Src/kb.c:21:9:Check_Row	24	static
+../Core/Src/kb.c:52:9:Get_KeyCode	16	static

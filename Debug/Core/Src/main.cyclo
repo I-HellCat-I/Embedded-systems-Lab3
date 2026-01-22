@@ -1,0 +1,7 @@
+../Core/Src/main.c:50:5:main	1
+../Core/Src/main.c:95:6:SystemClock_Config	3
+../Core/Src/main.c:126:6:vKeyboardTask	6
+../Core/Src/main.c:166:6:vGameTask	14
+../Core/Src/main.c:244:6:vDisplayTask	3
+../Core/Src/main.c:260:6:MX_FREERTOS_Init	1
+../Core/Src/main.c:262:6:Error_Handler	1

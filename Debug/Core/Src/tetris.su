@@ -1,0 +1,12 @@
+../Core/Src/tetris.c:61:6:Tetris_Init	16	static
+../Core/Src/tetris.c:69:6:Tetris_NewPiece	24	static
+../Core/Src/tetris.c:97:6:Tetris_CheckCollision	32	static
+../Core/Src/tetris.c:121:6:Tetris_MovePiece	24	static
+../Core/Src/tetris.c:135:6:Tetris_RotatePiece	24	static
+../Core/Src/tetris.c:147:6:Tetris_RotatePieceCounterClockwise	24	static
+../Core/Src/tetris.c:159:6:Tetris_DropPiece	16	static
+../Core/Src/tetris.c:165:6:Tetris_LockPiece	40	static
+../Core/Src/tetris.c:183:9:Tetris_ClearLines	48	static
+../Core/Src/tetris.c:225:6:Tetris_Update	24	static
+../Core/Src/tetris.c:256:6:Tetris_Draw	80	static
+../Core/Src/tetris.c:329:16:Tetris_GetPieceShape	16	static

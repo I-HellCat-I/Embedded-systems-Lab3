@@ -1,0 +1,4 @@
+../Core/Src/buzzer.c:6:6:Buzzer_Init	1
+../Core/Src/buzzer.c:12:6:Buzzer_Set_Freq	2
+../Core/Src/buzzer.c:23:6:Buzzer_Set_Volume	2
+../Core/Src/buzzer.c:33:6:Buzzer_Play	1
